@@ -86,7 +86,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-        - name: Download production model release
+      - name: Download production model release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
