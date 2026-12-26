@@ -114,12 +114,11 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Docker image
+           - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-         tags: |
-  ghcr.io/meghanamahendarkar-maker/ticket_router:latest
-  ghcr.io/meghanamahendarkar-maker/ticket_router:${{ github.sha }}
-
+          tags: |
+            ghcr.io/meghanamahendarkar-maker/ticket_router:latest
+            ghcr.io/meghanamahendarkar-maker/ticket_router:${{ github.sha }}
