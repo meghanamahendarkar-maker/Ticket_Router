@@ -86,7 +86,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download production model release
+        - name: Download production model release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -99,12 +99,11 @@ jobs:
         run: |
           mkdir -p models
           unzip -o release/ticketrouter-model-v1.zip -d models
-
           test -f models/config.json
           test -f models/model.pt
           test -f models/featurizer.json
 
-        - name: Set up Docker Buildx
+      - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Log in to GitHub Container Registry
