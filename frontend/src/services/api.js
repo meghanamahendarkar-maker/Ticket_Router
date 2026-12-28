@@ -13,6 +13,11 @@ export const getHealth = async () => {
   return response.data;
 };
 
+export const getDashboardSummary = async () => {
+  const response = await api.get("/api/reports/summary");
+  return response.data;
+};
+
 export const getQueueReport = async () => {
   const response = await api.get("/api/reports/queues");
   return response.data;
@@ -23,9 +28,9 @@ export const getTickets = async (params = {}) => {
   return response.data;
 };
 
-export default api;
-
 export const createTicket = async (ticket) => {
   const response = await api.post("/api/tickets", ticket);
   return response.data;
 };
+
+export default api;
